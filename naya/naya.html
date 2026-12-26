@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Wish - For Nayaaa ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="floating-hearts" id="hearts"></div>
+
+  <header>
+    <div class="logo">🦖 Raffa & Nayaaa ♡</div>
+    <div class="year">A LITTLE SURPRISE ✦</div>
+  </header>
+
+  <main>
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="sticker nailong">
+          <img src="assets/nailong-1.png" alt="Nailong lucu"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="emoji-fallback">🦖</span>
+        </div>
+
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h1>A Little Wish,<br>
+          <span>Just for You.</span>
+        </h1>
+        <p class="description">
+          Ada sesuatu yang kecil, tapi dibuat dengan penuh ketulusan khusus buat kamu.
+        </p>
+
+        <button class="main-btn" onclick="goTo('letter')">
+          Open Your Surprise ♡
+        </button>
+
+        <p class="bottom-text">MADE WITH LOVE & LITTLE HAPPINESS</p>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="letter">
+      <div class="content-card">
+        <div class="sticker small">
+          <img src="assets/nailong-2.png" alt="Nailong"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="emoji-fallback">🥹</span>
+        </div>
+
+        <p class="eyebrow">A LETTER FOR YOU</p>
+        <h2>Dear, Someone Special ♡</h2>
+
+        <div class="letter">
+          <p>Haii, seseorang yang mungkin nggak sadar betapa spesialnya dirinya.</p>
+
+          <p>Aku cuma mau bilang terima kasih karena sudah menjadi salah satu orang yang memberikan warna tersendiri dalam hari-hariku.</p>
+
+          <p>Ada banyak hal sederhana dari dirimu yang diam-diam membuat aku kagum.</p>
+
+          <p>Semoga hari-harimu selalu dipenuhi kebahagiaan, kesempatan baik, dan cerita indah.</p>
+
+          <p>With warm wishes,<br>
+          Someone who admires you ♡</p>
+        </div>
+
+        <div class="buttons">
+          <button class="back-btn" onclick="goTo('home')">← Back</button>
+          <button class="main-btn" onclick="goTo('wishes')">Continue ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="wishes">
+      <p class="eyebrow">A COLLECTION OF LITTLE WISHES</p>
+      <h2>May This Year Bring You...</h2>
+      <p class="description">Four little wishes, specially made for you.</p>
+
+      <div class="wish-grid">
+
+        <div class="wish-card" onclick="goTo('happiness')">
+          <span class="card-icon">🌻</span>
+          <h3>Endless Happiness</h3>
+          <p>Semoga senyummu selalu punya alasan untuk hadir.</p>
+          <small>01 / HAPPINESS ♡</small>
+        </div>
+
+        <div class="wish-card" onclick="goTo('success')">
+          <span class="card-icon">⭐</span>
+          <h3>Beautiful Success</h3>
+          <p>Semoga semua impianmu perlahan menjadi kenyataan.</p>
+          <small>02 / SUCCESS ♡</small>
+        </div>
+
+        <div class="wish-card" onclick="goTo('peace')">
+          <span class="card-icon">☁️</span>
+          <h3>Peaceful Mind</h3>
+          <p>Semoga hatimu selalu dipenuhi ketenangan.</p>
+          <small>03 / PEACE ♡</small>
+        </div>
+
+        <div class="wish-card" onclick="goTo('memories')">
+          <span class="card-icon">🎀</span>
+          <h3>Sweet Memories</h3>
+          <p>Semoga ada banyak kenangan indah tahun ini.</p>
+          <small>04 / MEMORIES ♡</small>
+        </div>
+
+      </div>
+
+      <div class="nailong-bottom">
+        <img src="assets/nailong-3.png" alt="Nailong"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="emoji-fallback">🦖💛</span>
+      </div>
+
+      <button class="main-btn" onclick="goTo('reminder')">
+        There's More ♡
+      </button>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="happiness">
+      <div class="content-card">
+        <span class="card-icon">🌻</span>
+        <p class="eyebrow">01 — HAPPINESS</p>
+        <h2>Endless Happiness.</h2>
+        <h3>May Your Days Be Filled With Joy.</h3>
+        <p>Aku berharap kamu punya lebih banyak alasan untuk tersenyum. Bukan hanya karena hal besar, tetapi juga karena kebahagiaan kecil yang datang tanpa diduga.</p>
+        <p>Kalau suatu hari terasa berat, semoga selalu ada sesuatu yang bisa membuatmu tersenyum kembali.</p>
+        <p>You deserve happiness in every little way. ♡</p>
+        <button class="back-btn" onclick="goTo('wishes')">← Back to Wishes</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page" id="success">
+      <div class="content-card">
+        <span class="card-icon">⭐</span>
+        <p class="eyebrow">02 — SUCCESS</p>
+        <h2>Beautiful Success.</h2>
+        <h3>May All Your Dreams Find Their Way.</h3>
+        <p>Aku berharap semua hal yang sedang kamu perjuangkan bisa menemukan hasil terbaiknya.</p>
+        <p>Semoga langkahmu selalu dimudahkan dan semua impian yang kamu simpan perlahan menjadi kenyataan.</p>
+        <p>Your efforts today will become your beautiful story tomorrow. ♡</p>
+        <button class="back-btn" onclick="goTo('wishes')">← Back to Wishes</button>
+      </div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page" id="peace">
+      <div class="content-card">
+        <span class="card-icon">☁️</span>
+        <p class="eyebrow">03 — PEACE</p>
+        <h2>Peaceful Mind.</h2>
+        <h3>May Your Heart Always Find Peace.</h3>
+        <p>Di antara banyak hal yang terjadi dalam hidup, aku berharap kamu selalu punya ruang untuk beristirahat.</p>
+        <p>Kamu nggak harus selalu kuat. Beristirahat juga merupakan bagian dari perjalanan.</p>
+        <p>May your heart feel lighter and your days feel calmer. ♡</p>
+        <button class="back-btn" onclick="goTo('wishes')">← Back to Wishes</button>
+      </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section class="page" id="memories">
+      <div class="content-card">
+        <span class="card-icon">🎀</span>
+        <p class="eyebrow">04 — MEMORIES</p>
+        <h2>Sweet Memories.</h2>
+        <h3>May This Year Give You Beautiful Stories.</h3>
+        <p>Aku berharap tahun ini menjadi salah satu bagian paling indah dalam perjalanan hidupmu.</p>
+        <p>Semoga ada banyak pengalaman baru dan kenangan menyenangkan yang bisa kamu ceritakan.</p>
+        <p>Some moments become memories we keep forever. ♡</p>
+        <button class="back-btn" onclick="goTo('wishes')">← Back to Wishes</button>
+      </div>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section class="page" id="reminder">
+      <div class="content-card">
+        <div class="sticker small">
+          <img src="assets/nailong-4.png" alt="Nailong"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="emoji-fallback">🥰</span>
+        </div>
+
+        <p class="eyebrow">SOMETHING TO REMEMBER</p>
+        <h2>A Little Reminder For You.</h2>
+        <span class="card-icon">💛</span>
+        <h3>You Are Enough.</h3>
+
+        <p>Ada satu hal kecil yang sebenarnya ingin gua sampaikan. Mungkin selama ini belum sempat terucap.</p>
+
+        <p>Jujur, selama ini gua punya rasa lebih ke lu. Gua nggak tahu sejak kapan tepatnya, tapi semakin lama gua semakin sadar kalau ternyata gua suka sama lu.</p>
+
+        <p>Gua nggak berharap lu harus punya perasaan yang sama. Gua cuma pengen jujur tentang apa yang selama ini gua rasain.</p>
+
+        <p>Never forget your worth. ♡</p>
+
+        <div class="buttons">
+          <button class="back-btn" onclick="goTo('wishes')">← Back</button>
+          <button class="main-btn" onclick="goTo('secret')">One Little Secret ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9 -->
+    <section class="page" id="secret">
+      <div class="content-card">
+        <span class="card-icon">💌</span>
+        <p class="eyebrow">A LITTLE SECRET</p>
+        <h2>There's Something<br>I Want You to Know.</h2>
+
+        <p>Ada satu hal kecil yang ingin gua sampaikan. Mungkin selama ini belum sempat terucap.</p>
+
+        <button class="main-btn" onclick="revealSecret()">
+          Reveal My Secret ♡
+        </button>
+
+        <div class="secret-message" id="secretMessage">
+          <div class="sticker small">
+            <img src="assets/nailong-2.png" alt="Nailong"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="emoji-fallback">🥺</span>
+          </div>
+          <h3>Something from My Heart</h3>
+          <p>Sejujurnya, gua mengagumi lu. Ada sesuatu dari diri lu yang membuat lu begitu berkesan bagi gua.</p>
+          <p>Gua berharap kita masih punya kesempatan untuk saling mengenal lebih jauh.</p>
+          <p>Thank you for being you. ♡</p>
+        </div>
+
+        <button class="main-btn" onclick="goTo('final')">Final Message ♡</button>
+      </div>
+    </section>
+
+    <!-- PAGE 10 -->
+    <section class="page" id="final">
+      <div class="hero">
+        <div class="sticker nailong">
+          <img src="assets/nailong-3.png" alt="Nailong"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="emoji-fallback">🦖💛</span>
+        </div>
+
+        <p class="eyebrow">ONE LAST WISH</p>
+        <h1>You Deserve<br>
+          <span>All the Beautiful Things.</span>
+        </h1>
+
+        <p class="description">
+          Tetaplah menjadi diri lu sendiri. Jangan pernah berhenti bermimpi, teruslah melangkah, dan jangan lupa bahagia.
+        </p>
+
+        <h2>Thank You, Nayaaa! ♡</h2>
+        <p>Made with a little sincerity and lots of wishes.</p>
+
+        <button class="main-btn" onclick="goTo('home')">
+          ↻ Read Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Made with 💛 by Raffa | A Little Wish ♡
+  </footer>
+
+  <script src="naya.js"></script>
+</body>
+</html>
