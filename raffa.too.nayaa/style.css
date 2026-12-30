@@ -1,0 +1,838 @@
+
+/* =================================
+   RESET DAN PENGATURAN DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #11132D;
+    color: #FFF4F0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .3;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(#E9AFC4 1px, transparent 1px);
+    background-size: 85px 85px, 130px 130px;
+    background-position: 0 0, 45px 50px;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.logo span {
+    color: #E9AFC4;
+}
+
+.year {
+    color: #E8CB91;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   PROGRESS BAR
+================================= */
+
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,.08);
+    z-index: 30;
+}
+
+.progress-bar {
+    width: 16.67%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #A77BBE,
+        #E9AFC4,
+        #E8CB91
+    );
+    transition: width .6s ease;
+}
+
+/* =================================
+   MUSIC BUTTON
+================================= */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 20;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #E8CB91;
+    background: #30234F;
+    color: #E8CB91;
+    font-size: 21px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    background: #E8CB91;
+    color: #211B35;
+}
+
+.music-button.playing {
+    box-shadow: 0 0 0 7px rgba(232, 203, 145, .12),
+                0 8px 25px rgba(232, 203, 145, .18);
+}
+
+#youtubeMusicPlayer {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -10px;
+    bottom: -10px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =================================
+   LAYER / HALAMAN
+================================= */
+
+.layer {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 110px 20px 75px;
+    position: relative;
+    z-index: 1;
+}
+
+.layer.active {
+    display: flex;
+    animation: layerIn .8s ease both;
+}
+
+.layer-content {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin: auto;
+}
+
+@keyframes layerIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes detailAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* =================================
+   JUDUL DAN TEKS
+================================= */
+
+.subtitle {
+    color: #E9AFC4;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+}
+
+.layer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.layer h2 span {
+    color: #E8CB91;
+    font-style: italic;
+}
+
+.description {
+    color: #C1BBD2;
+    max-width: 520px;
+    margin: 25px auto 35px;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* =================================
+   OPENING
+================================= */
+
+.moon,
+.reminder-moon,
+.closing-star {
+    font-size: 65px;
+    color: #E8CB91;
+    margin-bottom: 25px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.layer h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(50px, 9vw, 90px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.layer h1 span {
+    color: #E8CB91;
+    font-style: italic;
+}
+
+.bottom-note {
+    margin-top: 65px;
+    color: #8F88A5;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+.main-button,
+.back-button {
+    padding: 14px 30px;
+    border-radius: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-button {
+    border: 1px solid #E8CB91;
+    background: #E8CB91;
+    color: #211B35;
+}
+
+.main-button:hover {
+    background: transparent;
+    color: #E8CB91;
+    transform: translateY(-4px);
+}
+
+.back-button {
+    border: 1px solid rgba(233,175,196,.5);
+    background: transparent;
+    color: #E9AFC4;
+}
+
+.back-button:hover {
+    background: rgba(233,175,196,.12);
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+/* =================================
+   LETTER
+================================= */
+
+.letter-icon {
+    font-size: 45px;
+    color: #E8CB91;
+    margin-bottom: 20px;
+}
+
+.letter-card {
+    max-width: 680px;
+    margin: 30px auto 0;
+    padding: 35px 40px;
+    border: 1px solid rgba(233,175,196,.25);
+    border-radius: 22px;
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(15px);
+    text-align: left;
+    box-shadow: 0 20px 70px rgba(0,0,0,.15);
+}
+
+.letter-card p,
+.detail-card p,
+.reminder-card p,
+.secret-card p {
+    color: #D0C9DA;
+    font-size: 13px;
+    line-height: 2.2;
+    margin-bottom: 15px;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #BDB5CE;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.signature span {
+    color: #E9AFC4;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+/* =================================
+   WISH CARDS
+================================= */
+
+.wishes-content {
+    max-width: 1040px;
+}
+
+.wishes-content h2 {
+    font-size: clamp(38px, 5vw, 58px);
+    margin-bottom: 10px;
+}
+
+.wishes-content h2 span {
+    color: #E8CB91;
+    font-style: italic;
+}
+
+.wishes-content .description {
+    margin: 15px auto 40px;
+}
+
+.wish-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.wish-card {
+    grid-column: span 2;
+    width: 100%;
+    min-height: 280px;
+    padding: 28px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(233,175,196,.2);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.075),
+        rgba(167,123,190,.055)
+    );
+
+    backdrop-filter: blur(15px);
+    font-family: 'Poppins', sans-serif;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: .4s ease;
+}
+
+.wish-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.wish-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.wish-card:hover {
+    transform: translateY(-12px);
+    border-color: #E8CB91;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.wish-card:focus-visible {
+    outline: 2px solid #E8CB91;
+    outline-offset: 5px;
+}
+
+.wish-icon {
+    font-size: 43px;
+    color: #E9AFC4;
+    margin-bottom: 20px;
+    transition: .4s;
+}
+
+.wish-card:hover .wish-icon {
+    transform: scale(1.2) rotate(8deg);
+    color: #E8CB91;
+}
+
+.wish-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #E8CB91;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.wish-card p {
+    color: #C1BBD2;
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.card-number {
+    color: #E9AFC4;
+    font-size: 8px;
+    letter-spacing: 2px;
+    opacity: .75;
+}
+
+.click-hint {
+    color: #E9AFC4;
+    font-size: 9px;
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .3s;
+}
+
+.wish-card:hover .click-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wish-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    max-width: 650px;
+    margin: 35px auto 0;
+    color: #E9AFC4;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.wish-note span {
+    color: #E8CB91;
+}
+
+/* =================================
+   DETAIL WISH / SUBPAGE
+================================= */
+
+.wish-detail {
+    background: radial-gradient(
+        circle at 50% 40%,
+        rgba(167,123,190,.12),
+        transparent 55%
+    );
+}
+
+.detail-content {
+    max-width: 850px;
+}
+
+.detail-icon {
+    font-size: 65px;
+    color: #E9AFC4;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.detail-content h2 {
+    margin-bottom: 25px;
+}
+
+.detail-card {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    padding: 45px 50px;
+    border: 1px solid rgba(233,175,196,.3);
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.08),
+        rgba(167,123,190,.06)
+    );
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+
+    animation: detailAppear .7s ease both;
+}
+
+.detail-number {
+    display: inline-block;
+    color: #E9AFC4;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.detail-card h3 {
+    color: #E8CB91;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.detail-quote {
+    color: #E9AFC4;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(233,175,196,.2);
+}
+
+/* =================================
+   REMINDER
+================================= */
+
+.reminder-content {
+    max-width: 800px;
+}
+
+.reminder-content h2 span {
+    color: #E9AFC4;
+}
+
+.reminder-card {
+    margin: 35px auto;
+    max-width: 650px;
+    padding: 45px 40px;
+    border: 1px solid rgba(233,175,196,.3);
+    border-radius: 25px;
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.reminder-stars {
+    color: #E8CB91;
+    font-size: 30px;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+}
+
+.reminder-card h3 {
+    color: #E8CB91;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.reminder-end {
+    color: #E9AFC4;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    margin-top: 30px;
+}
+
+/* =================================
+   SECRET MESSAGE
+================================= */
+
+.secret-icon {
+    font-size: 65px;
+    color: #E9AFC4;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.secret-card {
+    display: none;
+    max-width: 600px;
+    margin: 35px auto 0;
+    padding: 35px;
+    border: 1px solid rgba(232,203,145,.35);
+    border-radius: 22px;
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(15px);
+}
+
+.secret-card.show {
+    display: block;
+    animation: layerIn .8s ease;
+}
+
+.secret-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #E8CB91;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.secret-end {
+    color: #E9AFC4;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 25px;
+}
+
+/* =================================
+   FINAL MESSAGE
+================================= */
+
+.final-card {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 40px 25px;
+    border: 1px solid rgba(233,175,196,.3);
+    border-radius: 25px;
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(15px);
+}
+
+.final-card p {
+    color: #C1BBD2;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.final-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #E8CB91;
+    font-size: 27px;
+    margin-top: 25px;
+}
+
+.final-heart {
+    font-size: 55px;
+    color: #E9AFC4;
+    margin-top: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    color: #8F88A5;
+    font-size: 10px;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* =================================
+   RESPONSIVE TABLET
+================================= */
+
+@media (max-width: 1100px) {
+    .wish-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .wish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wish-card,
+    .wish-card:nth-child(4),
+    .wish-card:nth-child(5) {
+        grid-column: auto;
+    }
+}
+
+/* =================================
+   RESPONSIVE MOBILE
+================================= */
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 22px 6%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .year {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .layer {
+        padding: 100px 18px 75px;
+    }
+
+    .layer h1 {
+        font-size: 48px;
+    }
+
+    .letter-card {
+        padding: 25px 20px;
+    }
+
+    .letter-card p,
+    .detail-card p,
+    .reminder-card p,
+    .secret-card p {
+        font-size: 12px;
+    }
+
+    .wish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wish-card {
+        min-height: 220px;
+    }
+
+    .click-hint {
+        opacity: 1;
+        transform: none;
+    }
+
+    .wish-note {
+        font-size: 13px;
+    }
+
+    .detail-card,
+    .reminder-card {
+        padding: 30px 22px;
+    }
+
+    .detail-quote {
+        font-size: 16px;
+    }
+
+    .reminder-card h3 {
+        font-size: 25px;
+    }
+
+    .secret-card {
+        padding: 25px 20px;
+    }
+
+    .navigation {
+        gap: 10px;
+    }
+
+    .main-button,
+    .back-button {
+        padding: 13px 22px;
+    }
+
+    .music-button {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* =================================
+   REDUCE ANIMATION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

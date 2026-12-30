@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Wish for Nayaaa ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<header>
+    <div class="logo">Little Wish <span>♡</span></div>
+    <div class="year">New Year 2027</div>
+</header>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()" aria-label="Putar atau hentikan musik" title="Putar atau hentikan musik">♫</button>
+
+<audio id="backgroundMusic" loop>
+    <source src="perfect-ed-sheeran.mp3" type="audio/mpeg">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="youtubeMusicPlayer" aria-hidden="true"></div>
+
+<main>
+
+    <!-- LAYER 1: OPENING -->
+    <section class="layer active" id="layer1">
+        <div class="layer-content">
+
+            <div class="moon">☾</div>
+
+            <p class="subtitle">HEYiEEE NAYAA, ADA SESUATU BUAT LU </p>
+
+            <h1>
+                Hey, Nayaaa.<br>
+                <span>Ini cuma buat lu ♡</span>
+            </h1>
+
+            <p class="description">
+                Eh, gua bikinin sesuatu buat lu.
+                Bukanya santai aja ya ♡
+            </p>
+
+            <button class="main-button" onclick="showLayer(2)">
+                Buka Surprise-nya ♡
+            </button>
+
+            <div class="bottom-note">
+                AKU AGAK DEG-DEGAN NIH
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LAYER 2: LETTER -->
+    <section class="layer" id="layer2">
+        <div class="layer-content">
+
+            <div class="letter-icon">✉</div>
+
+            <p class="subtitle">A LITTLE LETTER FOR YOU</p>
+
+            <h2>Dear Nayaaa <span>♡</span></h2>
+
+            <div class="letter-card">
+
+                <p>Haiii Nayaaa! Lagi ngapain? Hehe. Gua mau ngomong sesuatu nih.</p>
+
+                <p>Happy New Year yaaa! Semoga 2027 seru banget buat lu, ya.</p>
+
+                <p>Gua selalu seneng tiap ngobrol sama lu. Bahkan obrolan receh aja bisa bikin hari gua terasa lebih spesial.</p>
+
+                <p>Gua suka cara lu cerita, ketawa, dan jadi diri lu sendiri. Entah kenapa, hal-hal kecil dari lu gampang banget nempel di pikiran gua.</p>
+
+                <p>Gua harap tahun ini banyak hal baik datang ke lu. Dan semoga gua bisa jadi salah satu alasan kecil lu senyum juga.</p>
+
+            </div>
+
+            <p class="signature">
+                Dari gua,<br>
+                <span>yang diam-diam udah lama suka sama lu ♡</span>
+            </p>
+
+            <div class="navigation">
+                <button class="back-button" onclick="showLayer(1)">← Balik</button>
+                <button class="main-button" onclick="showLayer(3)">Lanjut, deh ♡</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LAYER 3: FOUR WISHES -->
+    <section class="layer" id="layer3">
+        <div class="layer-content wishes-content">
+
+            <p class="subtitle">LITTLE WISHES FOR YOU</p>
+
+            <h2>I Hope This Year <span>Gives You...</span></h2>
+
+            <p class="description">
+                Isinya harapan kecil aja.
+                Tapi beneran dari hati, kok.
+            </p>
+
+            <div class="wish-grid">
+
+                <button class="wish-card" onclick="openWish('happiness')">
+                    <span class="wish-icon">✧</span>
+                    <h3>More Reasons to Smile</h3>
+                    <p>Semoga tiap hari ada aja yang bikin lu senyum.</p>
+                    <span class="click-hint">Klik buat baca ♡</span>
+                </button>
+
+                <button class="wish-card" onclick="openWish('success')">
+                    <span class="wish-icon">♡</span>
+                    <h3>Big Wins, Your Way</h3>
+                    <p>Lagi ngejar sesuatu? Semoga lancar ya. Santai aja, nggak usah buru-buru.</p>
+                    <span class="click-hint">Klik buat baca ♡</span>
+                </button>
+
+                <button class="wish-card" onclick="openWish('peace')">
+                    <span class="wish-icon">☾</span>
+                    <h3>A Calmer Mind</h3>
+                    <p>Capek? Rehat dulu, nggak usah dipaksain.</p>
+                    <span class="click-hint">Klik buat baca ♡</span>
+                </button>
+
+                <button class="wish-card" onclick="openWish('memories')">
+                    <span class="wish-icon">✿</span>
+                    <h3>Sweet Little Memories</h3>
+                    <p>Semoga tahun ini banyak momen seru yang bikin lu nyengir sendiri pas inget lagi.</p>
+                    <span class="click-hint">Klik buat baca ♡</span>
+                </button>
+
+                <button class="wish-card" onclick="showLayer(4)">
+                    <span class="wish-icon">✦</span>
+                    <h3>Wait, There's More...</h3>
+                    <p>Ada satu hal lagi yang mau gua omongin. Malu sih, tapi ya udahlah...</p>
+                    <span class="click-hint">Klik buat baca ♡</span>
+                </button>
+
+            </div>
+
+            <div class="wish-note">
+                ✦
+                <p>Eh, jangan suka ngeremehin diri sendiri. Lu keren, tau nggak.</p>
+                ✦
+            </div>
+
+            <div class="navigation">
+                <button class="back-button" onclick="showLayer(2)">← Kembali</button>
+                <button class="main-button" onclick="showLayer(4)">Masih ada nih ♡</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DETAIL 1: HAPPINESS -->
+    <section class="layer wish-detail" id="wish-happiness">
+        <div class="layer-content detail-content">
+
+            <div class="detail-icon">✧</div>
+            <p class="subtitle">FOR EVERY REASON YOU SMILE</p>
+
+            <h2>More <span>Happiness.</span></h2>
+
+            <div class="detail-card">
+
+                <h3>Here’s to Better, Brighter Days.</h3>
+
+                <p>Pokoknya gua pengen lu sering senyum tahun ini. Gara-gara hal receh juga boleh!</p>
+
+                <p>Semoga tiap hari ada aja momen yang bikin lu mikir, “Eh, seru juga hari ini.”</p>
+
+                <p>Kalau capek banget, istirahat aja dulu. Lu nggak harus kuat tiap saat.</p>
+
+                <div class="detail-quote">
+                    Lu layak bahagia, inget tuh ♡
+                </div>
+            </div>
+
+            <button class="back-button" onclick="closeWish()">← Balik ke Harapan</button>
+
+        </div>
+    </section>
+
+
+    <!-- DETAIL 2: SUCCESS -->
+    <section class="layer wish-detail" id="wish-success">
+        <div class="layer-content detail-content">
+
+            <div class="detail-icon">♡</div>
+            <p class="subtitle">FOR YOUR BIG PLANS AND DREAMS</p>
+
+            <h2>Keep Going, <span>You’ve Got This.</span></h2>
+
+            <div class="detail-card">
+
+                <h3>Your Dreams Will Find Their Way.</h3>
+
+                <p>Gua harap semua yang lagi lu usahain hasilnya sesuai keinginan lu.</p>
+
+                <p>Mudah-mudahan lancar semua, terus impian lu satu-satu kejadian.</p>
+
+                <p>Masih ragu mulai? Coba aja dulu. Gua percaya lu bisa.</p>
+
+                <div class="detail-quote">
+                    Gua selalu dukung lu, by the way ♡
+                </div>
+            </div>
+
+            <button class="back-button" onclick="closeWish()">← Balik ke Harapan</button>
+
+        </div>
+    </section>
+
+
+    <!-- DETAIL 3: PEACE -->
+    <section class="layer wish-detail" id="wish-peace">
+        <div class="layer-content detail-content">
+
+            <div class="detail-icon">☾</div>
+            <p class="subtitle">A LITTLE PEACE FOR YOUR HEART</p>
+
+            <h2>Slow Down. <span>Breathe.</span></h2>
+
+            <div class="detail-card">
+
+                <h3>It’s Okay to Take a Break.</h3>
+
+                <p>Kalau lagi mumet, pause dulu bentar. Tarik napas, minum, baru lanjut lagi.</p>
+
+                <p>Lu udah berusaha banget. Jangan galak-galak sama diri sendiri, ya.</p>
+
+                <p>Capek ya istirahat. Nanti juga bisa lanjut lagi.</p>
+
+                <div class="detail-quote">
+                    Pelan-pelan aja, nanti juga terasa lebih ringan ♡
+                </div>
+            </div>
+
+            <button class="back-button" onclick="closeWish()">← Balik ke Harapan</button>
+
+        </div>
+    </section>
+
+
+    <!-- DETAIL 4: MEMORIES -->
+    <section class="layer wish-detail" id="wish-memories">
+        <div class="layer-content detail-content">
+
+            <div class="detail-icon">✿</div>
+            <p class="subtitle">FOR THE STORIES YOU’LL KEEP</p>
+
+            <h2>Sweet <span>Memories.</span></h2>
+
+            <div class="detail-card">
+
+                <h3>Let’s Make It a Year to Remember.</h3>
+
+                <p>Semoga tahun ini punya banyak cerita seru buat lu.</p>
+
+                <p>Semoga ketemu hal baru, ngalamin yang seru-seru, dan ketemu banyak orang baik.</p>
+
+                <p>Siapa tahu, salah satu cerita seru tahun ini bisa jadi cerita kita berdua, hehe.</p>
+
+                <div class="detail-quote">
+                    Bakal seru kalau ada kenangan kita juga ♡
+                </div>
+            </div>
+
+            <button class="back-button" onclick="closeWish()">← Balik ke Harapan</button>
+
+        </div>
+    </section>
+
+
+    <!-- LAYER 4: REMINDER -->
+    <section class="layer" id="layer4">
+        <div class="layer-content reminder-content">
+
+            <div class="reminder-moon">☾</div>
+
+            <p class="subtitle">JUST ONE THING I WANT YOU TO KNOW</p>
+
+            <h2>Can I Be Honest?<br><span>A Little Reminder.</span></h2>
+
+            <div class="reminder-card">
+
+                <div class="reminder-stars">✧ ✦ ✧</div>
+
+                <h3>You Are More Than Enough.</h3>
+
+                <p>Oke, ini agak bikin deg-degan sih. Tapi gua mau jujur aja.</p>
+
+                <p>Gua suka sama lu. Udah lama pengen bilang, tapi tiap mau ngomong malah keburu gugup.</p>
+
+                <p>Gua suka cara lu bikin hal biasa terasa spesial. Gua cuma pengen lu tahu, nggak perlu buru-buru jawab.</p>
+
+                <p>Kalau lu juga ngerasa hal yang sama, dan lu mau, gua pengen jadi pacar lu. Tapi santai aja, lu nggak perlu jawab sekarang.</p>
+
+                <div class="reminder-end">Pokoknya, lu spesial banget buat gua ♡</div>
+
+            </div>
+
+            <div class="navigation">
+                <button class="back-button" onclick="showLayer(3)">← Kembali</button>
+                <button class="main-button" onclick="showLayer(5)">Satu rahasia lagi ♡</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LAYER 5: SECRET -->
+    <section class="layer" id="layer5">
+        <div class="layer-content">
+
+            <div class="secret-icon">♡</div>
+
+            <p class="subtitle">A LITTLE SECRET</p>
+
+            <h2>There's Something<br><span>I Really Want You to Know.</span></h2>
+
+            <p class="description">
+                Gua mau cerita satu hal lagi. Siap-siap ya, hehe.
+            </p>
+
+            <button class="main-button" onclick="revealSecret()">
+                Open it, maybe ♡
+            </button>
+
+            <div class="secret-card" id="secretCard">
+
+                <h3>Something from My Heart</h3>
+
+                <p>Jujur, lu sering banget nyelonong ke pikiran gua. Kadang hal kecil aja bisa bikin gua keinget lu, hehe.</p>
+
+                <p>Gua pengen punya lebih banyak waktu buat ngobrol dan kenal lu lebih dekat, kalau lu nyaman juga.</p>
+
+                <p>Lu nggak perlu jadi siapa-siapa. Jadi diri lu sendiri aja udah jadi hal yang gua suka.</p>
+
+                <div class="secret-end">
+                    Semoga nanti ada banyak cerita manis tentang kita ♡
+                </div>
+
+            </div>
+
+            <div class="navigation">
+                <button class="back-button" onclick="showLayer(4)">← Kembali</button>
+                <button class="main-button" onclick="showLayer(6)">Pesan Terakhir ♡</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LAYER 6: CLOSING -->
+    <section class="layer" id="layer6">
+        <div class="layer-content">
+
+            <div class="closing-star">✧</div>
+
+            <p class="subtitle">ONE LAST WISH</p>
+
+            <h2>You Deserve<br><span>All the Good Things.</span></h2>
+
+            <p class="description">
+                Ya udah, segitu dulu ya, Nayaaa.
+                Jangan lupa seneng-seneng!
+            </p>
+
+            <div class="final-card">
+
+                <p>Semoga 2027 baik sama lu—serunya banyak, dramanya dikit aja, ya!</p>
+
+                <h3>Happy New Year 2027! ♡</h3>
+
+                <div class="final-heart">♡</div>
+
+            </div>
+
+            <p class="signature">Dibuat dengan tulus ♡</p>
+
+            <button class="back-button" onclick="restartWebsite()">↻ Baca Lagi</button>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Dibuat khusus buat Nayaaa ♡ | 2027
+</footer>
+
+<script src="new.js"></script>
+
+</body>
+</html>
